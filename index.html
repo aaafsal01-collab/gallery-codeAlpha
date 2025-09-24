@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Afsal Photo Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar glass">
+    <h2>📸 Gallery</h2>
+    <button onclick="showSection('all')">🖼️ All Photos</button>
+    <button onclick="showSection('favorites')">❤️ Favorites</button>
+    <button onclick="showSection('albums')">📁 Albums</button>
+    <button onclick="showSection('hidden')">🙈 Hidden</button>
+    <button onclick="showSection('trash')">🗑️ Recently Deleted</button>
+    <button onclick="startSlideshow()">▶️ Slideshow</button>
+  </aside>
+
+  <header class="glass">
+    <input type="text" id="searchBar" placeholder="Search photos...">
+    <div class="controls">
+      <button id="darkModeToggle">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="gallery" class="gallery"></section>
+    <section id="favorites" class="gallery hidden"></section>
+    <section id="albums" class="gallery hidden"></section>
+    <section id="hidden" class="gallery hidden"></section>
+    <section id="trash" class="gallery hidden"></section>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <span class="close" onclick="closeLightbox()">&times;</span>
+    <span class="prev" onclick="changeSlide(-1)">&#10094;</span>
+    <img id="lightbox-img" src="">
+    <div class="toolbar glass">
+      <button onclick="toggleFavorite()">❤️</button>
+      <button onclick="toggleHidden()">🙈</button>
+      <button onclick="applyFilter('grayscale')">⚫</button>
+      <button onclick="applyFilter('sepia')">🟤</button>
+      <button onclick="applyFilter('brightness')">☀️</button>
+      <button onclick="rotateImage()">↩️</button>
+      <button onclick="deleteImage()">🗑️</button>
+    </div>
+    <span class="next" onclick="changeSlide(1)">&#10095;</span>
+  </div>
+
+  <!-- Drag & Drop Upload -->
+  <div id="uploadArea" class="glass">
+    <p>Drag & Drop or <label for="fileInput">Click to Upload</label></p>
+    <input type="file" id="fileInput" multiple hidden>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

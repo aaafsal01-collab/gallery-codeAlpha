@@ -1,0 +1,262 @@
+:root{
+  --sidebar-width: 200px;
+  --header-height: 60px;
+  --bg-1: #0f2027;
+  --bg-2: #203a43;
+  --bg-3: #2c5364;
+  --glass-bg: rgba(255,255,255,0.08);
+  --accent: #00c6ff;
+  --fg: #eee;
+}
+
+/* make sizing predictable */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+/* Base */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+  color: var(--fg);
+  display: flex;
+  transition: background 0.5s, color 0.5s;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Glass effect */
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 30;
+}
+
+.sidebar h2 {
+  margin: 0 0 15px;
+  font-size: 1.1rem;
+}
+
+.sidebar button {
+  background: rgba(255,255,255,0.06);
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  color: var(--fg);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-align: left;
+}
+
+.sidebar button:hover {
+  background: var(--accent);
+  color: black;
+}
+
+/* Header */
+header {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-width);
+  right: 0;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 15px;
+  z-index: 40;
+}
+
+header input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.03);
+  color: var(--fg);
+}
+
+header input::placeholder { color: rgba(255,255,255,0.55); }
+
+header button {
+  background: var(--accent);
+  border: none;
+  border-radius: 50%;
+  padding: 10px;
+  cursor: pointer;
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main content */
+main {
+  margin-left: var(--sidebar-width);
+  padding: calc(var(--header-height) + 20px) 20px 40px;
+  width: 100%;
+  min-height: calc(100vh - var(--header-height));
+}
+
+/* Gallery grid */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* Photo item wrapper (for recover buttons, overlays, etc.) */
+.photo-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(0,0,0,0.05);
+}
+
+/* images */
+.gallery img,
+.photo-item img {
+  display: block;
+  width: 100%;
+  height: 260px;                 /* fixed height for consistent grid — adjust as needed */
+  object-fit: cover;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+.gallery img:hover,
+.photo-item img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+}
+
+/* Recover / small action buttons inside photo-item */
+.photo-item .small-btn {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border: none;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 1000;
+  padding: 28px;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 72%;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+}
+
+.lightbox .toolbar {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+  padding: 10px 15px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.lightbox button {
+  background: rgba(255,255,255,0.12);
+  border: none;
+  padding: 10px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  color: white;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Scope navigation controls so they don't conflict globally */
+.lightbox .close,
+.lightbox .prev,
+.lightbox .next {
+  position: absolute;
+  font-size: 40px;
+  cursor: pointer;
+  color: white;
+  user-select: none;
+  padding: 10px;
+  z-index: 1010;
+}
+
+.lightbox .close { top: 20px; right: 20px; }
+.lightbox .prev { left: 20px; top: 50%; transform: translateY(-50%); }
+.lightbox .next { right: 20px; top: 50%; transform: translateY(-50%); }
+
+/* Upload area */
+#uploadArea {
+  margin: 20px 0;
+  padding: 20px;
+  text-align: center;
+  border: 2px dashed rgba(255,255,255,0.18);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s;
+  color: var(--fg);
+}
+
+#uploadArea:hover {
+  background: rgba(255,255,255,0.03);
+  border-color: rgba(255,255,255,0.28);
+}
+
+/* Dark mode */
+body.dark {
+  background: #0b0b0b;
+  color: var(--fg);
+}
+
+/* Responsive: collapse sidebar on small screens */
+@media (max-width: 880px) {
+  :root { --sidebar-width: 0px; } /* header & main will adjust */
+  .sidebar { transform: translateX(-110%); position: fixed; z-index: 60; } /* hidden by default — you can add a toggle */
+  header { left: 0; }
+  main { margin-left: 0; padding-top: calc(var(--header-height) + 18px); }
+  .gallery img { height: 200px; }
+}
